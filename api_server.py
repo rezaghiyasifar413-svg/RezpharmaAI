@@ -1947,6 +1947,12 @@ def _bodytwin_call(task: str, body: BodytwinRequest) -> dict:
     return out
 
 
+@app.get("/bodytwin", include_in_schema=False)
+def bodytwin_page():
+    from fastapi.responses import FileResponse
+    return FileResponse(os.path.join(os.path.dirname(__file__), "static", "bodytwin.html"))
+
+
 @app.post("/api/v1/research/bodytwin/{task}")
 def bodytwin_predict(task: str, body: BodytwinRequest,
                      authorization: Optional[str] = Header(default=None)):
